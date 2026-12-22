@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en" data-step="home">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="theme-color" content="#06041a" />
+    <meta
+      name="description"
+      content="A little cosmic companion called Nova has five New Year resolutions for you."
+    />
+    <title>Nova · New Year Resolution Generator</title>
+    <link rel="icon" href="mark.svg" />
+    <link rel="preload" href="type/display.woff" as="font" type="font/woff" crossorigin />
+    <link rel="preload" href="assets/night.webp" as="image" />
+    <link href="style.css" rel="stylesheet" />
+    <script defer src="config.js"></script>
+    <script defer src="story.js"></script>
+    <script defer src="nova.js"></script>
+    <script defer src="sound.js"></script>
+    <script defer src="vendor/qr.js"></script>
+    <script defer src="app.js"></script>
+  </head>
+  <body>
+    <div id="universe" aria-hidden="true">
+      <div class="mountain"></div>
+      <canvas id="sky"></canvas>
+      <div class="aura"></div>
+      <div class="interference"></div>
+    </div>
+    <div class="shell">
+      <header>
+        <button class="brand" id="brand" data-label="home">
+          <img src="mark.svg" width="35" height="35" alt="" />Nova
+        </button>
+        <nav aria-label="Preferences">
+          <div class="choose">
+            <button id="locale" aria-expanded="false" aria-controls="languages" data-label="language">
+              <i data-icon="world"></i><span>EN</span><i data-icon="down"></i>
+            </button>
+            <div id="languages" hidden>
+              <button lang="en" data-lang="en">English</button
+              ><button lang="en-IN" data-lang="hi">Hinglish</button
+              ><button lang="mr" data-lang="mr">मराठी</button>
+            </div>
+          </div>
+          <button id="sound" class="circle" aria-pressed="false" data-label="sound">
+            <i data-icon="mute"></i>
+          </button>
+          <button id="share" class="circle" data-label="share"><i data-icon="share"></i></button>
+        </nav>
+      </header>
+      <main id="scene" tabindex="-1">
+        <div class="actor">
+          <canvas id="nova" width="1200" height="576" aria-hidden="true"></canvas
+          ><button id="wave" data-label="press"></button>
+        </div>
+        <section id="home">
+          <h1><span data-w="year"></span> <span class="shine" data-w="title"></span></h1>
+          <p data-w="intro" class="lead"></p>
+          <form id="form" novalidate autocomplete="off">
+            <label class="field"
+              ><i data-icon="person"></i
+              ><input
+                id="person"
+                type="text"
+                maxlength="24"
+                data-label="name"
+                spellcheck="false"
+                enterkeyhint="go"
+                autocapitalize="words"
+                required
+                dir="auto"
+                autocomplete="off"
+            /></label>
+            <button type="submit" class="primary" id="go">
+              <i data-icon="twinkle"></i><span data-w="submit"></span>
+            </button>
+          </form>
+          <p class="privacy">
+            <i data-icon="lock"></i><span data-w="lock" id="privacy" aria-live="polite"></span>
+          </p>
+        </section>
+        <section id="output" hidden>
+          <p class="eyebrow" id="tag"></p>
+          <h2 id="status" class="fit"></h2>
+          <ol id="goals"></ol>
+        </section>
+        <section id="fault" hidden>
+          <p class="alarm"><i data-icon="warn"></i><strong data-w="error"></strong></p>
+          <h2 data-w="warning"></h2>
+        </section>
+        <section id="date" hidden>
+          <p class="eyebrow" id="for"></p>
+          <h2 id="question"></h2>
+          <p class="lead" id="note"></p>
+          <div class="actions" id="answers">
+            <button id="yes" class="primary rose"><i data-icon="cup"></i><span data-w="yes"></span></button>
+            <button id="no" data-w="later" class="quiet"></button>
+          </div>
+          <div class="actions" id="result" hidden>
+            <button class="primary rose" id="save">
+              <i data-icon="save"></i><span data-w="save"></span>
+            </button>
+            <button class="quiet" id="reply"><i data-icon="share"></i><span data-w="send"></span></button>
+          </div>
+          <div class="links">
+            <button id="replay"><i data-icon="again"></i><span data-w="replay"></span></button
+            ><button id="restart"><i data-icon="person"></i><span data-w="reset"></span></button>
+          </div>
+        </section>
+        <div class="controls" id="transport" hidden>
+          <button class="quiet" id="pause"><i data-icon="pause"></i><span data-w="pause"></span></button>
+          <button class="quiet" id="next"><span data-w="skip"></span><i data-icon="next"></i></button>
+        </div>
+        <div class="sr" id="sr" aria-atomic="true" aria-live="polite"></div>
+      </main>
+      <footer>
+        <button id="info" data-label="how">
+          <span data-w="made"></span> <i data-icon="love"></i> <span data-w="by"></span> <b id="handle"></b>
+        </button>
+      </footer>
+    </div>
+    <dialog id="dialog" aria-labelledby="title">
+      <button id="close" class="circle" data-label="close"><i data-icon="close"></i></button>
+      <div id="sharePanel">
+        <h2 data-w="shareTitle" id="title"></h2>
+        <p data-w="safe"></p>
+        <div id="qrArea">
+          <canvas id="qr" aria-label="QR code" role="img"></canvas
+          ><input id="link" aria-label="URL" readonly />
+          <div class="actions">
+            <button class="primary" id="copy"><i data-icon="copy"></i><span data-w="copy"></span></button
+            ><button class="quiet" id="send">
+              <i data-icon="share"></i><span data-w="systemShare"></span>
+            </button>
+          </div>
+        </div>
+        <p id="access"></p>
+      </div>
+      <div id="about" hidden>
+        <img src="mark.svg" width="54" height="54" alt="" />
+        <h2 data-w="how" id="aboutHead"></h2>
+        <p data-w="about"></p>
+      </div>
+      <p class="downloadfeedback" aria-live="polite" id="feedback"></p>
+    </dialog>
+    <div role="status" class="toast" hidden></div>
+    <noscript>Enable JavaScript to start Nova.</noscript>
+  </body>
+</html>
